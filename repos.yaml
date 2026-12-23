@@ -1,0 +1,115 @@
+# Single source of truth for upstream repositories used by the Virtual AI Office blueprint.
+# License and default_branch values were checked through the GitHub REST API on 2026-12-23.
+# Re-check upstream before changing an entry. See CONTRIBUTING.md.
+
+version: 1
+verified_on: "2026-12-23"
+
+repos:
+  - id: agent-floor
+    url: https://github.com/develop212/agent-floor
+    layer: 01-visual-office
+    role: Browser-rendered 3D office floor for visualizing agents and rooms
+    kind: runtime
+    license: MIT
+    default_branch: main
+    notes: Front-end runtime for the visual office layer.
+
+  - id: three-js
+    url: https://github.com/mrdoob/three.js
+    layer: 01-visual-office
+    role: 3D rendering library used by the visual office front end
+    kind: library
+    license: MIT
+    default_branch: dev
+    notes: Default branch is dev, not main.
+
+  - id: agency-agents
+    url: https://github.com/msitarzewski/agency-agents
+    layer: 02-hr-and-personas
+    role: Agent persona definitions and role prompts
+    kind: library
+    license: MIT
+    default_branch: main
+    notes: Use as source material for persona registry entries.
+
+  - id: openclaw
+    url: https://github.com/openclaw/openclaw
+    layer: 03-gateway-secretary
+    role: Messaging gateway and secretary routing runtime
+    kind: runtime
+    license: MIT
+    default_branch: main
+    notes: Keep channel credentials in local env files only.
+
+  - id: n8n
+    url: https://github.com/n8n-io/n8n
+    layer: 04-operations
+    role: Optional visual workflow engine and automation runtime
+    kind: optional-runtime
+    license: Sustainable Use License 1.0 (non-OSI)
+    default_branch: master
+    notes: Not MIT. Internal business or non-commercial use only; see LICENSES.md. .ee files need an n8n Enterprise License.
+
+  - id: n8n-mcp
+    url: https://github.com/czlonkowski/n8n-mcp
+    layer: 04-operations
+    role: Optional MCP server for authoring and inspecting n8n workflows
+    kind: optional-runtime
+    license: MIT
+    default_branch: main
+    notes: Development and authoring helper. Only needed with the optional n8n path.
+
+  - id: mempalace
+    url: https://github.com/MemPalace/mempalace
+    layer: 05-memory
+    role: Local-first memory store for agent context
+    kind: runtime
+    license: MIT
+    default_branch: develop
+    notes: Default branch is develop, not main.
+
+  - id: agent-reach
+    url: https://github.com/Panniantong/Agent-Reach
+    layer: 06-skills
+    role: Researcher CLI and skill assets for information gathering
+    kind: library
+    license: MIT
+    default_branch: main
+    notes: Install as a skill or CLI tool, not as a live office daemon.
+
+  - id: ui-ux-pro-max-skill
+    url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+    layer: 06-skills
+    role: UI and UX design skill
+    kind: library
+    license: MIT
+    default_branch: main
+    notes: Development-time design aid only, not a live server daemon.
+
+  - id: impeccable
+    url: https://github.com/pbakaus/impeccable
+    layer: 06-skills
+    role: Design quality review skill
+    kind: library
+    license: Apache-2.0
+    default_branch: main
+    notes: Development-time design QA aid only, not a live server daemon.
+
+  - id: marketingskills
+    url: https://github.com/coreyhaines31/marketingskills
+    layer: 06-skills
+    role: Marketing skill collection for campaign and content work
+    kind: library
+    license: MIT
+    default_branch: main
+    notes: Load as skill files referenced by marketing room personas.
+
+  - id: anthropics-skills
+    url: https://github.com/anthropics/skills
+    layer: 06-skills
+    role: Document, office, and general skill examples
+    kind: library
+    license: Verify upstream
+    default_branch: main
+    notes: GitHub API reports no repository-level license. README says many skills are Apache-2.0; per-skill LICENSE.txt files exist (for example docx, pdf, pptx, xlsx, algorithmic-art). Check each skill before use.

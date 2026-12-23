@@ -1,0 +1,92 @@
+# Copy to rooms.yaml in the private company workspace.
+# Room ids are stable references used by events, memory, and audit records.
+# Persona ids are placeholders. Map them to entries from the HR roster (layer 02).
+
+rooms:
+  - id: executive
+    name: Executive
+    purpose: Strategy, planning, and cross-room coordination
+    personas:
+      - chief-of-staff
+      - strategy-analyst
+    channels:
+      - internal-chat
+      - email
+    event_topics:
+      - brief.requested
+      - decision.requested
+    approvals:
+      - outbound_send
+      - payment_action
+
+  - id: sales
+    name: Sales
+    purpose: Pipeline review, proposals, and customer follow-up drafts
+    personas:
+      - sales-coordinator
+      - proposal-writer
+    channels:
+      - internal-chat
+      - email
+    event_topics:
+      - lead.received
+      - proposal.requested
+    approvals:
+      - outbound_send
+
+  - id: operations
+    name: Operations
+    purpose: Task routing, scheduling, and runbook execution
+    personas:
+      - operations-coordinator
+      - scheduler
+    channels:
+      - internal-chat
+    event_topics:
+      - task.requested
+      - schedule.tick
+    approvals: []
+
+  - id: finance
+    name: Finance
+    purpose: Invoices, billing checks, and spend summaries
+    personas:
+      - finance-analyst
+      - billing-reviewer
+    channels:
+      - internal-chat
+      - email
+    event_topics:
+      - invoice.received
+      - payment.requested
+    approvals:
+      - payment_action
+
+  - id: support
+    name: Support
+    purpose: Ticket triage, response drafts, and escalation notes
+    personas:
+      - support-agent
+      - escalation-lead
+    channels:
+      - internal-chat
+      - email
+    event_topics:
+      - ticket.received
+      - escalation.requested
+    approvals:
+      - outbound_send
+
+  - id: marketing
+    name: Marketing
+    purpose: Campaign drafts, content review, and channel planning
+    personas:
+      - content-strategist
+      - campaign-manager
+    channels:
+      - internal-chat
+    event_topics:
+      - campaign.requested
+      - content.review_requested
+    approvals:
+      - outbound_send

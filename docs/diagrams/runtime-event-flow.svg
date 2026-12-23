@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Runtime event flow</title>
+  <desc id="desc">External system events pass through an adapter that strips PII, then flow into the operations engine, which emits status to the visual office and stores context in memory.</desc>
+  <defs>
+    <style>
+      .title { font: 700 22px Arial, Helvetica, sans-serif; fill: #2d3142; }
+      .label { font: 600 14px Arial, Helvetica, sans-serif; fill: #2d3142; }
+      .small { font: 12px Arial, Helvetica, sans-serif; fill: #5f667a; }
+      .tiny { font: 11px Arial, Helvetica, sans-serif; fill: #5f667a; }
+      .note { font: 11px Arial, Helvetica, sans-serif; fill: #04507f; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5f667a" />
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#04507f" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="420" fill="#f5f5f5"/>
+
+  <text x="40" y="44" class="title">Runtime event flow</text>
+  <text x="40" y="66" class="small">PII is removed at the adapter boundary before events enter the shared office bus.</text>
+
+  <!-- External systems -->
+  <rect x="40" y="120" width="160" height="56" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+  <text x="60" y="144" class="label">External system</text>
+  <text x="60" y="162" class="small">web app / CRM / billing</text>
+
+  <rect x="40" y="200" width="160" height="56" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+  <text x="60" y="224" class="label">Chat gateway</text>
+  <text x="60" y="242" class="small">openclaw (secretary)</text>
+
+  <!-- Adapter / PII boundary (focal) -->
+  <rect x="280" y="140" width="160" height="96" rx="8" fill="#ffffff" stroke="#bf4520" stroke-width="2"/>
+  <text x="300" y="168" class="label">Adapter</text>
+  <text x="300" y="188" class="small">validate + map</text>
+  <text x="300" y="206" class="small">strip PII / secrets</text>
+  <text x="300" y="224" class="tiny" style="fill:#bf4520;">boundary</text>
+
+  <!-- Operations engine -->
+  <rect x="520" y="140" width="170" height="96" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+  <text x="540" y="168" class="label">Operations engine</text>
+  <text x="540" y="188" class="small">schedule / retry / audit</text>
+  <text x="540" y="206" class="small">office-engine-rust</text>
+  <text x="540" y="224" class="tiny">or optional n8n</text>
+
+  <!-- Visual office -->
+  <rect x="760" y="120" width="160" height="56" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+  <text x="780" y="144" class="label">Visual office</text>
+  <text x="780" y="162" class="small">agent-floor view</text>
+
+  <!-- Memory -->
+  <rect x="760" y="200" width="160" height="56" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+  <text x="780" y="224" class="label">Memory</text>
+  <text x="780" y="242" class="small">mempalace (local)</text>
+
+  <!-- Connectors: external -> adapter -->
+  <polyline points="200,148 240,148 240,172 272,172" fill="none" stroke="#5f667a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="200,228 240,228 240,204 272,204" fill="none" stroke="#5f667a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="212" y="164" width="52" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="214" y="176" class="tiny">raw event</text>
+
+  <!-- Adapter -> engine (sanitized) -->
+  <line x1="440" y1="188" x2="512" y2="188" stroke="#04507f" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <rect x="448" y="168" width="56" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="450" y="180" class="note">sanitized</text>
+  <rect x="448" y="192" width="56" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="452" y="204" class="note">event</text>
+
+  <!-- Engine -> visual -->
+  <polyline points="690,168 724,168 724,148 752,148" fill="none" stroke="#04507f" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <rect x="696" y="132" width="52" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="698" y="144" class="note">status</text>
+
+  <!-- Engine -> memory -->
+  <polyline points="690,208 724,208 724,228 752,228" fill="none" stroke="#04507f" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <rect x="696" y="232" width="52" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="698" y="244" class="note">context</text>
+
+  <!-- Audit note -->
+  <line x1="605" y1="236" x2="605" y2="292" stroke="#5f667a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="520" y="300" width="170" height="44" rx="8" fill="#ffffff" stroke="#d9dde6" stroke-width="1"/>
+  <text x="548" y="322" class="small">Append-only audit log</text>
+  <text x="548" y="338" class="tiny">event + state changes</text>
+  <rect x="580" y="256" width="50" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="584" y="268" class="tiny">record</text>
+
+  <!-- Boundary note -->
+  <line x1="360" y1="120" x2="360" y2="96" stroke="#bf4520" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="280" y="90" class="tiny" style="fill:#bf4520;">No PII crosses this point</text>
+
+  <text x="40" y="392" class="tiny">Contract: contracts/event-schema.json. All events use opaque IDs and sanitized summaries.</text>
+</svg>

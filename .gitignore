@@ -1,0 +1,19 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+target/
+dist/
+vendor/
+__pycache__/
+
+# Logs and OS clutter
+*.log
+.DS_Store
+Thumbs.db
+
+# Local task notes
+OPENCODE_TASK.md

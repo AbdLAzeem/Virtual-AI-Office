@@ -1,0 +1,65 @@
+# Company template. Replace placeholder values and keep real secrets in .env.
+
+version: 1
+
+company:
+  id: example-company
+  display_name: Example Company
+  timezone: UTC
+  locale: en-US
+
+office:
+  name: Virtual AI Office
+  rooms_file: rooms.yaml
+  event_schema_version: 1
+
+gateway:
+  implementation: openclaw
+  base_url: ${GATEWAY_BASE_URL}
+  channels:
+    - internal-chat
+    - email
+  require_signature: true
+
+operations:
+  engine: rust-office-engine
+  event_bus_url: ${EVENT_BUS_URL}
+  database_url: ${DATABASE_URL}
+  scheduler:
+    enabled: true
+    timezone: UTC
+    missed_run_policy: skip
+  retry:
+    max_attempts: 5
+    base_delay_seconds: 30
+    max_delay_seconds: 3600
+    jitter: true
+  audit_log:
+    enabled: true
+    append_only: true
+    hash_chain: true
+    retention_days: 365
+
+memory:
+  implementation: mempalace
+  data_dir: ${MEMORY_DATA_DIR}
+  local_only: true
+  default_retention_days: 180
+
+skills:
+  room_permissions:
+    executive: [agent-reach, marketingskills, anthropics-skills]
+    sales: [agent-reach, marketingskills, anthropics-skills]
+    operations: [agent-reach, anthropics-skills]
+    finance: [anthropics-skills]
+    support: [agent-reach, anthropics-skills]
+    marketing: [agent-reach, marketingskills, anthropics-skills]
+  dev_time_only:
+    - ui-ux-pro-max-skill
+    - impeccable
+
+security:
+  require_pii_stripping: true
+  allow_real_customer_data: false
+  require_approval_for_outbound: true
+  require_approval_for_payments: true

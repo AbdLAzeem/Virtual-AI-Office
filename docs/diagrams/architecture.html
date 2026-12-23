@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual AI Office Architecture Diagrams</title>
+  <style>
+    :root {
+      --paper: #f5f5f5;
+      --card: #ffffff;
+      --ink: #2d3142;
+      --muted: #5f667a;
+      --rule: #d9dde6;
+      --accent: #bf4520;
+      --link: #04507f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    header {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .lede {
+      margin: 0;
+      color: var(--muted);
+      max-width: 820px;
+    }
+    .diagram {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .diagram h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+    .diagram p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .frame {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      padding: 8px;
+      overflow-x: auto;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 720px;
+    }
+    .notes {
+      margin-top: 28px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+    }
+    .notes h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    .notes ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .notes li { margin: 6px 0; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.95em;
+      color: var(--link);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Virtual AI Office architecture</h1>
+      <p class="lede">Three reference diagrams for the public blueprint. The design separates runtime services from libraries, keeps PII at the adapter boundary, and shows how a private company workspace is created from the template.</p>
+    </header>
+
+    <section class="diagram">
+      <h2>1. Layer stack</h2>
+      <p>The six layers and their roles. The operations engine is the focal runtime; design skills are marked as dev-time only.</p>
+      <div class="frame">
+        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="ls-title ls-desc">
+          <title id="ls-title">Virtual AI Office layer stack</title>
+          <desc id="ls-desc">Six layers from visual office to skills, with runtime, library, and dev-time markers and a shared event contract boundary.</desc>
+          <defs>
+            <style>
+              .ink { fill: #2d3142; }
+              .muted { fill: #5f667a; }
+              .paper { fill: #f5f5f5; }
+              .white { fill: #ffffff; }
+              .rule { stroke: #d9dde6; }
+              .accent { fill: #bf4520; }
+              .blue { fill: #04507f; }
+              .blue-stroke { stroke: #04507f; }
+              .title { font: 700 24px Arial, Helvetica, sans-serif; fill: #2d3142; }
+              .label { font: 600 16px Arial, Helvetica, sans-serif; fill: #2d3142; }
+              .small { font: 13px Arial, Helvetica, sans-serif; fill: #5f667a; }
+              .tiny { font: 12px Arial, Helvetica, sans-serif; fill: #5f667a; }
+              .legend { font: 12px Arial, Helvetica, sans-serif; fill: #2d3142; }
+              .note { font: 13px Arial, Helvetica, sans-serif; fill: #04507f; }
+            </style>
+            <marker id="ls-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#5f667a" />
+            </marker>
+            <marker id="ls-arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#04507f" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="960" height="640" class="paper"/>
+          <text x="40" y="48" class="title">Virtual AI Office: six-layer blueprint</text>
+          <text x="40" y="72" class="small">Public, vendor-neutral structure. Runtimes run; libraries and skills are loaded; design skills stay dev-time only.</text>
+          <rect x="700" y="32" width="12" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="720" y="42" class="legend">Runtime / service</text>
+          <rect x="700" y="52" width="12" height="12" rx="2" fill="#ffffff" stroke="#5f667a" stroke-width="1"/>
+          <text x="720" y="62" class="legend">Library / skill</text>
+          <rect x="700" y="72" width="12" height="12" rx="2" fill="#fff7f5" stroke="#bf4520" stroke-width="1"/>
+          <text x="720" y="82" class="legend">Dev-time only</text>
+          <rect x="60" y="112" width="620" height="64" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+          <text x="84" y="140" class="label">01 Visual office</text>
+          <text x="84" y="160" class="small">agent-floor (runtime) + three.js (library): 3D rooms and agent status view</text>
+          <rect x="560" y="128" width="96" height="24" rx="4" fill="#f5f5f5" stroke="#d9dde6" stroke-width="1"/>
+          <text x="572" y="145" class="tiny">read-only view</text>
+          <rect x="60" y="192" width="620" height="64" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+          <text x="84" y="220" class="label">02 HR and personas</text>
+          <text x="84" y="240" class="small">agency-agents (library): role prompts and persona registry</text>
+          <rect x="60" y="272" width="620" height="64" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+          <text x="84" y="300" class="label">03 Gateway / secretary</text>
+          <text x="84" y="320" class="small">openclaw (runtime): channel routing and message intake</text>
+          <rect x="60" y="352" width="620" height="72" rx="8" fill="#ffffff" stroke="#bf4520" stroke-width="2"/>
+          <text x="84" y="380" class="label">04 Operations engine</text>
+          <text x="84" y="400" class="small">Default: office-engine-rust (single binary). Optional: n8n + n8n-mcp (visual workflows).</text>
+          <text x="84" y="416" class="tiny">Schedules, retries, audit trail, status API</text>
+          <rect x="548" y="364" width="108" height="24" rx="4" fill="#fff7f5" stroke="#bf4520" stroke-width="1"/>
+          <text x="558" y="380" class="tiny" style="fill:#bf4520;font:12px Arial, Helvetica, sans-serif;">default runtime</text>
+          <rect x="60" y="440" width="620" height="64" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+          <text x="84" y="468" class="label">05 Memory</text>
+          <text x="84" y="488" class="small">mempalace (runtime): local-first context store</text>
+          <rect x="60" y="520" width="620" height="72" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+          <text x="84" y="548" class="label">06 Skills</text>
+          <text x="84" y="568" class="small">agent-reach, marketingskills, anthropics-skills (task skills, loaded as needed)</text>
+          <rect x="84" y="576" width="240" height="0" fill="none"/>
+          <text x="420" y="568" class="tiny" style="fill:#bf4520;">ui-ux-pro-max-skill, impeccable: dev-time only</text>
+          <line x1="740" y1="120" x2="740" y2="584" stroke="#04507f" stroke-width="2" stroke-dasharray="6 4"/>
+          <rect x="700" y="332" width="80" height="40" rx="4" fill="#f5f5f5" stroke="none"/>
+          <text x="708" y="348" class="note">event</text>
+          <text x="708" y="364" class="note">contract</text>
+          <line x1="680" y1="144" x2="732" y2="144" stroke="#04507f" stroke-width="1.5" marker-end="url(#ls-arrowBlue)"/>
+          <line x1="680" y1="304" x2="732" y2="304" stroke="#04507f" stroke-width="1.5" marker-end="url(#ls-arrowBlue)"/>
+          <line x1="680" y1="388" x2="732" y2="388" stroke="#04507f" stroke-width="1.5" marker-end="url(#ls-arrowBlue)"/>
+          <line x1="680" y1="472" x2="732" y2="472" stroke="#04507f" stroke-width="1.5" marker-end="url(#ls-arrowBlue)"/>
+          <rect x="686" y="412" width="44" height="16" rx="2" fill="#f5f5f5"/>
+          <text x="688" y="424" class="tiny" style="fill:#04507f;">JSON</text>
+          <text x="40" y="620" class="tiny">Contracts: contracts/event-schema.json. License details: LICENSES.md. No PII crosses the event boundary.</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="diagram">
+      <h2>2. Runtime event flow</h2>
+      <p>Raw inputs are normalized by an adapter. Only sanitized events reach the operations engine, visual office, memory, and audit log.</p>
+      <div class="frame">
+        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="rf-title rf-desc">
+          <title id="rf-title">Runtime event flow</title>
+          <desc id="rf-desc">External system events pass through an adapter that strips PII, then flow into the operations engine, which emits status to the visual office and stores context in memory.</desc>
+          <defs>
+            <style>
+              .title { font: 700 22px Arial, Helvetica, sans-serif; fill: #2d3142; }
+              .label { font: 600 14px Arial, Helvetica, sans-serif; fill: #2d3142; }
+              .small { font: 12px Arial, Helvetica, sans-serif; fill: #5f667a; }
+              .tiny { font: 11px Arial, Helvetica, sans-serif; fill: #5f667a; }
+              .note { font: 11px Arial, Helvetica, sans-serif; fill: #04507f; }
+            </style>
+            <marker id="rf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#5f667a" />
+            </marker>
+            <marker id="rf-arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#04507f" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="960" height="420" fill="#f5f5f5"/>
+          <text x="40" y="44" class="title">Runtime event flow</text>
+          <text x="40" y="66" class="small">PII is removed at the adapter boundary before events enter the shared office bus.</text>
+          <rect x="40" y="120" width="160" height="56" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+          <text x="60" y="144" class="label">External system</text>
+          <text x="60" y="162" class="small">web app / CRM / billing</text>
+          <rect x="40" y="200" width="160" height="56" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+          <text x="60" y="224" class="label">Chat gateway</text>
+          <text x="60" y="242" class="small">openclaw (secretary)</text>
+          <rect x="280" y="140" width="160" height="96" rx="8" fill="#ffffff" stroke="#bf4520" stroke-width="2"/>
+          <text x="300" y="168" class="label">Adapter</text>
+          <text x="300" y="188" class="small">validate + map</text>
+          <text x="300" y="206" class="small">strip PII / secrets</text>
+          <text x="300" y="224" class="tiny" style="fill:#bf4520;">boundary</text>
+          <rect x="520" y="140" width="170" height="96" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+          <text x="540" y="168" class="label">Operations engine</text>
+          <text x="540" y="188" class="small">schedule / retry / audit</text>
+          <text x="540" y="206" class="small">office-engine-rust</text>
+          <text x="540" y="224" class="tiny">or optional n8n</text>
+          <rect x="760" y="120" width="160" height="56" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+          <text x="780" y="144" class="label">Visual office</text>
+          <text x="780" y="162" class="small">agent-floor view</text>
+          <rect x="760" y="200" width="160" height="56" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+          <text x="780" y="224" class="label">Memory</text>
+          <text x="780" y="242" class="small">mempalace (local)</text>
+          <polyline points="200,148 240,148 240,172 272,172" fill="none" stroke="#5f667a" stroke-width="1.5" marker-end="url(#rf-arrow)"/>
+          <polyline points="200,228 240,228 240,204 272,204" fill="none" stroke="#5f667a" stroke-width="1.5" marker-end="url(#rf-arrow)"/>
+          <rect x="212" y="164" width="52" height="16" rx="2" fill="#f5f5f5"/>
+          <text x="214" y="176" class="tiny">raw event</text>
+          <line x1="440" y1="188" x2="512" y2="188" stroke="#04507f" stroke-width="1.5" marker-end="url(#rf-arrowBlue)"/>
+          <rect x="448" y="168" width="56" height="16" rx="2" fill="#f5f5f5"/>
+          <text x="450" y="180" class="note">sanitized</text>
+          <rect x="448" y="192" width="56" height="16" rx="2" fill="#f5f5f5"/>
+          <text x="452" y="204" class="note">event</text>
+          <polyline points="690,168 724,168 724,148 752,148" fill="none" stroke="#04507f" stroke-width="1.5" marker-end="url(#rf-arrowBlue)"/>
+          <rect x="696" y="132" width="52" height="16" rx="2" fill="#f5f5f5"/>
+          <text x="698" y="144" class="note">status</text>
+          <polyline points="690,208 724,208 724,228 752,228" fill="none" stroke="#04507f" stroke-width="1.5" marker-end="url(#rf-arrowBlue)"/>
+          <rect x="696" y="232" width="52" height="16" rx="2" fill="#f5f5f5"/>
+          <text x="698" y="244" class="note">context</text>
+          <line x1="605" y1="236" x2="605" y2="292" stroke="#5f667a" stroke-width="1.5" marker-end="url(#rf-arrow)"/>
+          <rect x="520" y="300" width="170" height="44" rx="8" fill="#ffffff" stroke="#d9dde6" stroke-width="1"/>
+          <text x="548" y="322" class="small">Append-only audit log</text>
+          <text x="548" y="338" class="tiny">event + state changes</text>
+          <rect x="580" y="256" width="50" height="16" rx="2" fill="#f5f5f5"/>
+          <text x="584" y="268" class="tiny">record</text>
+          <line x1="360" y1="120" x2="360" y2="96" stroke="#bf4520" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="280" y="90" class="tiny" style="fill:#bf4520;">No PII crosses this point</text>
+          <text x="40" y="392" class="tiny">Contract: contracts/event-schema.json. All events use opaque IDs and sanitized summaries.</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="diagram">
+      <h2>3. Blueprint to company workspace</h2>
+      <p>The public repo provides the template. A private workspace holds real configuration, local secrets, and cloned vendor components.</p>
+      <div class="frame">
+        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="bc-title bc-desc">
+          <title id="bc-title">Blueprint to company workspace</title>
+          <desc id="bc-desc">The public blueprint is copied into a private company workspace, configured with local values, then run with selected layers.</desc>
+          <defs>
+            <style>
+              .title { font: 700 22px Arial, Helvetica, sans-serif; fill: #2d3142; }
+              .label { font: 600 14px Arial, Helvetica, sans-serif; fill: #2d3142; }
+              .small { font: 12px Arial, Helvetica, sans-serif; fill: #5f667a; }
+              .tiny { font: 11px Arial, Helvetica, sans-serif; fill: #5f667a; }
+              .note { font: 11px Arial, Helvetica, sans-serif; fill: #04507f; }
+            </style>
+            <marker id="bc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#5f667a" />
+            </marker>
+            <marker id="bc-arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#04507f" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="960" height="420" fill="#f5f5f5"/>
+          <text x="40" y="44" class="title">From public blueprint to private company workspace</text>
+          <text x="40" y="66" class="small">The blueprint stays generic. Company-specific names, secrets, and customer data stay in a private workspace.</text>
+          <rect x="40" y="120" width="200" height="140" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+          <text x="60" y="148" class="label">Public blueprint</text>
+          <text x="60" y="172" class="small">repos.yaml</text>
+          <text x="60" y="192" class="small">contracts/</text>
+          <text x="60" y="212" class="small">docs/</text>
+          <text x="60" y="232" class="small">templates/company-template/</text>
+          <text x="60" y="252" class="tiny">no secrets, no customer data</text>
+          <rect x="320" y="140" width="180" height="100" rx="8" fill="#ffffff" stroke="#bf4520" stroke-width="2"/>
+          <text x="340" y="168" class="label">Create private copy</text>
+          <text x="340" y="192" class="small">copy company-template/</text>
+          <text x="340" y="212" class="small">set .env + config</text>
+          <text x="340" y="232" class="tiny" style="fill:#bf4520;">private location</text>
+          <rect x="580" y="120" width="200" height="140" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+          <text x="600" y="148" class="label">Private workspace</text>
+          <text x="600" y="172" class="small">office.config.yaml</text>
+          <text x="600" y="192" class="small">rooms.yaml</text>
+          <text x="600" y="212" class="small">.env (local only)</text>
+          <text x="600" y="232" class="small">vendor/ (cloned layers)</text>
+          <text x="600" y="252" class="tiny">company values stay here</text>
+          <rect x="580" y="312" width="200" height="64" rx="8" fill="#ffffff" stroke="#04507f" stroke-width="1.5"/>
+          <text x="600" y="340" class="label">Running office</text>
+          <text x="600" y="360" class="small">selected runtimes + event bus</text>
+          <line x1="240" y1="190" x2="312" y2="190" stroke="#5f667a" stroke-width="1.5" marker-end="url(#bc-arrow)"/>
+          <rect x="252" y="170" width="52" height="16" rx="2" fill="#f5f5f5"/>
+          <text x="256" y="182" class="tiny">copy</text>
+          <line x1="500" y1="190" x2="572" y2="190" stroke="#5f667a" stroke-width="1.5" marker-end="url(#bc-arrow)"/>
+          <rect x="512" y="170" width="52" height="16" rx="2" fill="#f5f5f5"/>
+          <text x="514" y="182" class="tiny">configure</text>
+          <line x1="680" y1="260" x2="680" y2="304" stroke="#04507f" stroke-width="1.5" marker-end="url(#bc-arrowBlue)"/>
+          <rect x="688" y="272" width="72" height="16" rx="2" fill="#f5f5f5"/>
+          <text x="690" y="284" class="note">bootstrap/run</text>
+          <rect x="320" y="300" width="180" height="76" rx="8" fill="#ffffff" stroke="#d9dde6" stroke-width="1"/>
+          <text x="340" y="324" class="small" style="fill:#2d3142; font-weight:600;">Guard rails</text>
+          <text x="340" y="344" class="tiny">keep .env local</text>
+          <text x="340" y="360" class="tiny">require PII stripping</text>
+          <text x="340" y="376" class="tiny">run hygiene check</text>
+          <line x1="500" y1="338" x2="572" y2="338" stroke="#5f667a" stroke-width="1.5" marker-end="url(#bc-arrow)"/>
+          <rect x="512" y="318" width="48" height="16" rx="2" fill="#f5f5f5"/>
+          <text x="516" y="330" class="tiny">apply</text>
+          <text x="40" y="396" class="tiny">Templates: templates/company-template/. Bootstrap: scripts/bootstrap.ps1 or scripts/bootstrap.sh.</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="notes">
+      <h2>Engineering notes</h2>
+      <ul>
+        <li><strong>Contract first:</strong> all integrations emit sanitized events that conform to <code>contracts/event-schema.json</code>.</li>
+        <li><strong>PII boundary:</strong> adapters remove personal data and secrets before publish; the office bus carries opaque IDs and short summaries only.</li>
+        <li><strong>Runtime vs library:</strong> runtimes are hosted processes; libraries and skills are loaded by runtimes or used during development.</li>
+        <li><strong>Operations default:</strong> office-engine-rust is the default single-binary path. n8n is optional and subject to its Sustainable Use License 1.0.</li>
+        <li><strong>Private instantiation:</strong> copy <code>templates/company-template/</code> to a private workspace, set local <code>.env</code> values, then bootstrap selected layers.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

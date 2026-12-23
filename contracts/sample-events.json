@@ -1,0 +1,77 @@
+[
+  {
+    "event_id": "evt_exec_0001",
+    "timestamp": "2026-01-02T09:00:00Z",
+    "source": "scheduler",
+    "department": "executive",
+    "agent_id": "chief-of-staff",
+    "status": "working",
+    "action": "brief.prepare",
+    "summary": "Preparing daily operations brief from sanitized room status updates.",
+    "entity_ref": "brief_20260102",
+    "metadata": {
+      "priority": "normal",
+      "room_count": 5
+    }
+  },
+  {
+    "event_id": "evt_sales_0002",
+    "timestamp": "2026-01-02T09:05:12Z",
+    "source": "crm-webhook",
+    "department": "sales",
+    "agent_id": "sales-coordinator",
+    "status": "completed",
+    "action": "lead.triage",
+    "summary": "New inbound lead record triaged and routed for proposal drafting.",
+    "entity_ref": "lead_1042",
+    "metadata": {
+      "source_channel": "web-form",
+      "score": 72
+    }
+  },
+  {
+    "event_id": "evt_ops_0003",
+    "timestamp": "2026-01-02T09:10:30Z",
+    "source": "gateway",
+    "department": "operations",
+    "agent_id": "scheduler",
+    "status": "waiting",
+    "action": "job.schedule",
+    "summary": "Follow-up task queued pending confirmation of the next run window.",
+    "entity_ref": "task_2207",
+    "metadata": {
+      "queue": "default",
+      "attempt": 1
+    }
+  },
+  {
+    "event_id": "evt_fin_0004",
+    "timestamp": "2026-01-02T09:15:45Z",
+    "source": "billing-webhook",
+    "department": "finance",
+    "agent_id": "billing-reviewer",
+    "status": "blocked",
+    "action": "invoice.review",
+    "summary": "Invoice review paused because an approval flag is required before posting.",
+    "entity_ref": "invoice_8831",
+    "metadata": {
+      "approval_required": true,
+      "amount_bucket": "1000-5000"
+    }
+  },
+  {
+    "event_id": "evt_sup_0005",
+    "timestamp": "2026-01-02T09:20:03Z",
+    "source": "support-webhook",
+    "department": "support",
+    "agent_id": "support-agent",
+    "status": "error",
+    "action": "ticket.classify",
+    "summary": "Ticket classification failed due to a missing category mapping.",
+    "entity_ref": "ticket_7781",
+    "metadata": {
+      "error_code": "missing_category_map",
+      "retryable": true
+    }
+  }
+]

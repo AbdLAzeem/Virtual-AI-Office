@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Blueprint to company workspace</title>
+  <desc id="desc">The public blueprint is copied into a private company workspace, configured with local values, then run with selected layers.</desc>
+  <defs>
+    <style>
+      .title { font: 700 22px Arial, Helvetica, sans-serif; fill: #2d3142; }
+      .label { font: 600 14px Arial, Helvetica, sans-serif; fill: #2d3142; }
+      .small { font: 12px Arial, Helvetica, sans-serif; fill: #5f667a; }
+      .tiny { font: 11px Arial, Helvetica, sans-serif; fill: #5f667a; }
+      .note { font: 11px Arial, Helvetica, sans-serif; fill: #04507f; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5f667a" />
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#04507f" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="420" fill="#f5f5f5"/>
+
+  <text x="40" y="44" class="title">From public blueprint to private company workspace</text>
+  <text x="40" y="66" class="small">The blueprint stays generic. Company-specific names, secrets, and customer data stay in a private workspace.</text>
+
+  <!-- Public blueprint -->
+  <rect x="40" y="120" width="200" height="140" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+  <text x="60" y="148" class="label">Public blueprint</text>
+  <text x="60" y="172" class="small">repos.yaml</text>
+  <text x="60" y="192" class="small">contracts/</text>
+  <text x="60" y="212" class="small">docs/</text>
+  <text x="60" y="232" class="small">templates/company-template/</text>
+  <text x="60" y="252" class="tiny">no secrets, no customer data</text>
+
+  <!-- Copy/template step -->
+  <rect x="320" y="140" width="180" height="100" rx="8" fill="#ffffff" stroke="#bf4520" stroke-width="2"/>
+  <text x="340" y="168" class="label">Create private copy</text>
+  <text x="340" y="192" class="small">copy company-template/</text>
+  <text x="340" y="212" class="small">set .env + config</text>
+  <text x="340" y="232" class="tiny" style="fill:#bf4520;">private location</text>
+
+  <!-- Private workspace -->
+  <rect x="580" y="120" width="200" height="140" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+  <text x="600" y="148" class="label">Private workspace</text>
+  <text x="600" y="172" class="small">office.config.yaml</text>
+  <text x="600" y="192" class="small">rooms.yaml</text>
+  <text x="600" y="212" class="small">.env (local only)</text>
+  <text x="600" y="232" class="small">vendor/ (cloned layers)</text>
+  <text x="600" y="252" class="tiny">company values stay here</text>
+
+  <!-- Runtime -->
+  <rect x="580" y="312" width="200" height="64" rx="8" fill="#ffffff" stroke="#04507f" stroke-width="1.5"/>
+  <text x="600" y="340" class="label">Running office</text>
+  <text x="600" y="360" class="small">selected runtimes + event bus</text>
+
+  <!-- Connectors -->
+  <line x1="240" y1="190" x2="312" y2="190" stroke="#5f667a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="252" y="170" width="52" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="256" y="182" class="tiny">copy</text>
+
+  <line x1="500" y1="190" x2="572" y2="190" stroke="#5f667a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="512" y="170" width="52" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="514" y="182" class="tiny">configure</text>
+
+  <line x1="680" y1="260" x2="680" y2="304" stroke="#04507f" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <rect x="688" y="272" width="72" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="690" y="284" class="note">bootstrap/run</text>
+
+  <!-- Guard rails -->
+  <rect x="320" y="300" width="180" height="76" rx="8" fill="#ffffff" stroke="#d9dde6" stroke-width="1"/>
+  <text x="340" y="324" class="small" style="fill:#2d3142; font-weight:600;">Guard rails</text>
+  <text x="340" y="344" class="tiny">keep .env local</text>
+  <text x="340" y="360" class="tiny">require PII stripping</text>
+  <text x="340" y="376" class="tiny">run hygiene check</text>
+
+  <line x1="500" y1="338" x2="572" y2="338" stroke="#5f667a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="512" y="318" width="48" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="516" y="330" class="tiny">apply</text>
+
+  <text x="40" y="396" class="tiny">Templates: templates/company-template/. Bootstrap: scripts/bootstrap.ps1 or scripts/bootstrap.sh.</text>
+</svg>

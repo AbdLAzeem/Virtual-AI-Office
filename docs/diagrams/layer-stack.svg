@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">Virtual AI Office layer stack</title>
+  <desc id="desc">Six layers from visual office to skills, with runtime, library, and dev-time markers and a shared event contract boundary.</desc>
+  <defs>
+    <style>
+      .ink { fill: #2d3142; }
+      .muted { fill: #5f667a; }
+      .paper { fill: #f5f5f5; }
+      .white { fill: #ffffff; }
+      .rule { stroke: #d9dde6; }
+      .accent { fill: #bf4520; }
+      .blue { fill: #04507f; }
+      .blue-stroke { stroke: #04507f; }
+      .title { font: 700 24px Arial, Helvetica, sans-serif; fill: #2d3142; }
+      .label { font: 600 16px Arial, Helvetica, sans-serif; fill: #2d3142; }
+      .small { font: 13px Arial, Helvetica, sans-serif; fill: #5f667a; }
+      .tiny { font: 12px Arial, Helvetica, sans-serif; fill: #5f667a; }
+      .legend { font: 12px Arial, Helvetica, sans-serif; fill: #2d3142; }
+      .note { font: 13px Arial, Helvetica, sans-serif; fill: #04507f; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5f667a" />
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#04507f" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" class="paper"/>
+
+  <text x="40" y="48" class="title">Virtual AI Office: six-layer blueprint</text>
+  <text x="40" y="72" class="small">Public, vendor-neutral structure. Runtimes run; libraries and skills are loaded; design skills stay dev-time only.</text>
+
+  <!-- Legend -->
+  <rect x="700" y="32" width="12" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <text x="720" y="42" class="legend">Runtime / service</text>
+  <rect x="700" y="52" width="12" height="12" rx="2" fill="#ffffff" stroke="#5f667a" stroke-width="1"/>
+  <text x="720" y="62" class="legend">Library / skill</text>
+  <rect x="700" y="72" width="12" height="12" rx="2" fill="#fff7f5" stroke="#bf4520" stroke-width="1"/>
+  <text x="720" y="82" class="legend">Dev-time only</text>
+
+  <!-- Layer boxes -->
+  <!-- 01 -->
+  <rect x="60" y="112" width="620" height="64" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+  <text x="84" y="140" class="label">01 Visual office</text>
+  <text x="84" y="160" class="small">agent-floor (runtime) + three.js (library): 3D rooms and agent status view</text>
+  <rect x="560" y="128" width="96" height="24" rx="4" fill="#f5f5f5" stroke="#d9dde6" stroke-width="1"/>
+  <text x="572" y="145" class="tiny">read-only view</text>
+
+  <!-- 02 -->
+  <rect x="60" y="192" width="620" height="64" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+  <text x="84" y="220" class="label">02 HR and personas</text>
+  <text x="84" y="240" class="small">agency-agents (library): role prompts and persona registry</text>
+
+  <!-- 03 -->
+  <rect x="60" y="272" width="620" height="64" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+  <text x="84" y="300" class="label">03 Gateway / secretary</text>
+  <text x="84" y="320" class="small">openclaw (runtime): channel routing and message intake</text>
+
+  <!-- 04 (focal) -->
+  <rect x="60" y="352" width="620" height="72" rx="8" fill="#ffffff" stroke="#bf4520" stroke-width="2"/>
+  <text x="84" y="380" class="label">04 Operations engine</text>
+  <text x="84" y="400" class="small">Default: office-engine-rust (single binary). Optional: n8n + n8n-mcp (visual workflows).</text>
+  <text x="84" y="416" class="tiny">Schedules, retries, audit trail, status API</text>
+  <rect x="548" y="364" width="108" height="24" rx="4" fill="#fff7f5" stroke="#bf4520" stroke-width="1"/>
+  <text x="558" y="380" class="tiny" style="fill:#bf4520;font:12px Arial, Helvetica, sans-serif;">default runtime</text>
+
+  <!-- 05 -->
+  <rect x="60" y="440" width="620" height="64" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.5"/>
+  <text x="84" y="468" class="label">05 Memory</text>
+  <text x="84" y="488" class="small">mempalace (runtime): local-first context store</text>
+
+  <!-- 06 -->
+  <rect x="60" y="520" width="620" height="72" rx="8" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>
+  <text x="84" y="548" class="label">06 Skills</text>
+  <text x="84" y="568" class="small">agent-reach, marketingskills, anthropics-skills (task skills, loaded as needed)</text>
+  <rect x="84" y="576" width="240" height="0" fill="none"/>
+  <text x="420" y="568" class="tiny" style="fill:#bf4520;">ui-ux-pro-max-skill, impeccable: dev-time only</text>
+
+  <!-- Right side: contract boundary -->
+  <line x1="740" y1="120" x2="740" y2="584" stroke="#04507f" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="700" y="332" width="80" height="40" rx="4" fill="#f5f5f5" stroke="none"/>
+  <text x="708" y="348" class="note">event</text>
+  <text x="708" y="364" class="note">contract</text>
+
+  <!-- Connectors from layers to contract line -->
+  <line x1="680" y1="144" x2="732" y2="144" stroke="#04507f" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="680" y1="304" x2="732" y2="304" stroke="#04507f" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="680" y1="388" x2="732" y2="388" stroke="#04507f" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="680" y1="472" x2="732" y2="472" stroke="#04507f" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- Label on connector -->
+  <rect x="686" y="412" width="44" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="688" y="424" class="tiny" style="fill:#04507f;">JSON</text>
+
+  <!-- Bottom note -->
+  <text x="40" y="620" class="tiny">Contracts: contracts/event-schema.json. License details: LICENSES.md. No PII crosses the event boundary.</text>
+</svg>

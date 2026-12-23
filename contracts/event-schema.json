@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/event-schema.json",
+  "title": "Virtual AI Office Event",
+  "description": "Common event envelope for the Virtual AI Office blueprint. All events must be sanitized before publishing. Do not include personally identifiable information (PII) or secrets: no phone numbers, email addresses, payment card data, government IDs, street addresses, full names, authentication tokens, or raw customer message bodies. Use opaque internal IDs in entity_ref and keep metadata minimal.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "timestamp",
+    "source",
+    "department",
+    "agent_id",
+    "status",
+    "action",
+    "summary"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique event identifier (for example, evt_001)."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp in RFC 3339 format."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "System or integration that emitted the event (for example, gateway, scheduler, crm-webhook)."
+    },
+    "department": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Room or department that owns the event (for example, executive, sales, operations, finance, support)."
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable persona or agent identifier, not a real person name."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "working",
+        "waiting",
+        "blocked",
+        "completed",
+        "error"
+      ],
+      "description": "Current agent or task status."
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short machine-readable action name (dot or snake style)."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short sanitized human-readable summary. No PII or secrets."
+    },
+    "entity_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional opaque internal reference ID (for example, lead_1042, ticket_7781). Must not contain PII."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional sanitized key-value context. Values must not contain PII or secrets.",
+      "additionalProperties": {
+        "type": ["string", "number", "boolean", "null"]
+      }
+    }
+  }
+}
