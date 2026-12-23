@@ -101,5 +101,6 @@ Both paths use the same event contract (`contracts/event-schema.json`) so the re
 - [Integration guide](docs/integration-guide.md)
 - [Diagram viewer](docs/diagrams/architecture.html)
 - [Upstream licenses](LICENSES.md)
+- [Blueprint license (MIT)](LICENSE)
 - [Security policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
